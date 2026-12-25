@@ -962,7 +962,7 @@
     }
     #openStudioBtn{display:none!important}
     .gate-verse span{display:block;white-space:nowrap;font-size:clamp(.82rem,4vw,1.15rem)}
-    @media (max-width:679px){#masterTreeSvg{transform:translateY(-140px)!important;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}}
+    @media (max-width:679px){#masterTreeSvg{transform:translateY(-140px)!important;-webkit-mask-image:linear-gradient(#000 93%,transparent);mask-image:linear-gradient(#000 93%,transparent)}}
   </style>
 </head>
 <body>
@@ -1132,6 +1132,7 @@
 
         <!-- Tree Crown Aura & Back Sakura Canopy -->
         <ellipse cx="600" cy="292" rx="450" ry="260" fill="url(#crownAura)" />
+        <g id="crownPlus" class="canopy-b" pointer-events="none"></g>
         <g id="backCanopyLayer" class="canopy-a"></g>
 
         <!-- Sculpted Ancient Trunk & Graceful Boughs -->
@@ -1164,7 +1165,7 @@
         <g id="frontCanopyLayer" class="canopy-b" pointer-events="none"></g>
 
         <!-- ⭐ THE CROWN STAR ("سرّ النجمة الكبرى") -->
-        <g id="apexSecretStar" class="apex-star-group" transform="translate(608, 88)" role="button" tabindex="0">
+        <g id="apexSecretStar" class="apex-star-group" transform="translate(600, 62)" role="button" tabindex="0">
           <circle cx="0" cy="0" r="42" fill="url(#haloGold)" id="apexStarHalo" opacity="0.45" />
           <path id="apexStarPath" d="M 0 -30 L 8.5 -9.5 L 31 -7.5 L 13.8 7 L 19 29 L 0 17 L -19 29 L -13.8 7 L -31 -7.5 L -8.5 -9.5 Z"
                 fill="#9e8758" stroke="#ffe7a6" stroke-width="1.8" stroke-linejoin="round" />
@@ -1178,6 +1179,7 @@
         </g>
 
         <!-- Dynamic Hanging Poems & Wishes Jewels -->
+        <g id="lightsPlus" pointer-events="none"></g>
         <g id="wishesLayer"></g>
 
         <!-- 🦷 CUTE DENTISTRY TOOTH MASCOT (For Dr. Tuqa Husam!) -->
@@ -1775,7 +1777,7 @@ h.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)start(e)};h.onkeyup
       // Responsive SVG zoom on mobile screens
       const masterSvg = document.getElementById("masterTreeSvg");
       function syncViewBox() {
-        masterSvg.setAttribute("viewBox", window.innerWidth < 680 ? "90 42 1020 778" : "0 0 1200 820");
+        masterSvg.setAttribute("viewBox", window.innerWidth < 680 ? "160 0 880 800" : "0 0 1200 820");
       }
       window.addEventListener("resize", syncViewBox);
       syncViewBox();
@@ -2915,5 +2917,112 @@ h.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)start(e)};h.onkeyup
       });
     })();
   </script>
+
+<style>
+#pbar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,#e45d92,#f3ba64);z-index:900}
+#menuBtn{position:fixed;left:14px;bottom:86px;z-index:900;width:48px;height:48px;border-radius:50%;border:1px solid #f5c976aa;background:#140d2cee;color:#f5c976;font-size:22px;opacity:0;visibility:hidden;transition:.4s}
+#menuBtn.on{opacity:1;visibility:visible}
+#menu{position:fixed;left:14px;bottom:142px;z-index:901;display:none;width:230px;max-height:60vh;overflow-y:auto;background:#140d2cf7;border:1px solid #f5c97666;border-radius:18px;padding:8px;box-shadow:0 14px 40px #000a}
+#menu.on{display:block}
+#menu button{display:block;width:100%;text-align:right;background:none;border:0;color:#fff3da;font-family:inherit;font-size:1rem;padding:10px 12px;border-radius:10px;cursor:pointer}
+#menu button:active{background:#ffffff18}
+#zoom{position:fixed;inset:0;z-index:9000;background:#05030cf5;display:none;place-items:center;padding:16px}
+#zoom.on{display:grid}
+#zoom img{max-width:100%;max-height:92vh;border-radius:12px;border:6px solid #fffaf0}
+.alb img{cursor:zoom-in}
+.finale-cta{display:block;margin:30px auto 130px;padding:16px 30px;border-radius:999px;border:1px solid #ffe5aa;background:linear-gradient(135deg,#f3ba64,#e45d92,#8a4fc4);color:#fff;font-family:inherit;font-size:1.2rem;font-weight:700;box-shadow:0 0 34px #e45d9288;cursor:pointer}
+.finale-cta.mini{margin:4px auto 30px;padding:13px 24px;font-size:1.05rem}
+#finale{position:fixed;inset:0;z-index:10000;background:radial-gradient(circle at 50% 40%,#24123f,#05030c 75%);display:none}
+#finale.on{display:block}
+#finale canvas{position:absolute;inset:0;width:100%;height:100%}
+#fmsg{position:absolute;bottom:13%;left:20px;right:20px;text-align:center;color:#fff3da;font-size:1.2rem;line-height:2.1;opacity:0;transition:opacity 2s}
+#fmsg.on{opacity:1}
+#fclose{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:50%;border:1px solid #fff5;background:#0006;color:#fff;font-size:20px;cursor:pointer}
+</style>
+<div id="pbar"></div>
+<button type="button" id="menuBtn" aria-label="أبواب الهدية">☰</button>
+<nav id="menu" aria-label="أبواب الهدية"></nav>
+<div id="zoom" role="dialog" aria-label="الصورة مكبرة"><img alt=""></div>
+<div id="finale" role="dialog" aria-label="الخاتمة"><canvas></canvas><button type="button" id="fclose" aria-label="إغلاق">✕</button>
+<div id="fmsg">من بين كل نجوم السما، اخترتج إنتِ.<br>كل عيد وإنتِ عيدي، وكل سنة وإنتِ وياي 🤍</div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const heads=[...document.querySelectorAll('h3')];
+const find=t=>heads.find(h=>h.textContent.includes(t));
+const chapters=[['📸 ذكرياتنا','ذكرياتنا'],['🖋️ قصائدي إلج','قصائد كتبتها'],['🎁 امسحي المفاجأة','امسحي'],['🏅 وسام الدكتورة','وسام'],['🎂 عيد ميلادج','ميلادُ'],['✨ تقاوي قصيدة','حروفُ'],['🖤 غزل عراقي','غزل عراقي'],['💌 افتحيها من','مظاريف'],['🫙 ليش أحبّج','مرطبان'],['🎟️ كوبوناتج','كوبونات'],['🎲 أسئلة تقتق','أسئلة'],['💍 سؤال العمر','سؤال العمر']];
+chapters.forEach(([label,key])=>{const h=find(key);if(!h)return;const b=document.createElement('button');b.type='button';b.textContent=label;
+ b.onclick=()=>{$('menu').classList.remove('on');(h.closest('.alb,.pm,.fun')?h:h.parentElement).scrollIntoView({behavior:'smooth',block:'start'})};$('menu').appendChild(b)});
+$('menuBtn').onclick=()=>$('menu').classList.toggle('on');
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('pbar').style.width=(100*scrollY/m)+'%';$('menuBtn').classList.toggle('on',scrollY>300);if(scrollY<=300)$('menu').classList.remove('on')},{passive:true});
+if(!still){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.animate([{opacity:0,translate:'0 40px',scale:.96},{opacity:1,translate:'0 0',scale:1}],{duration:800,easing:'cubic-bezier(.2,.8,.2,1)'})}),{threshold:.08});
+ new Set([...document.querySelectorAll('.alb figure,.pm details,.fun'),...heads.map(h=>h.parentElement).filter(e=>!e.matches('.alb,.pm')&&!e.closest('[id$=Modal]'))]).forEach(e=>io.observe(e))}
+document.querySelectorAll('.alb img').forEach(i=>i.onclick=()=>{$('zoom').firstElementChild.src=i.src;$('zoom').classList.add('on')});
+$('zoom').onclick=()=>$('zoom').classList.remove('on');
+/* الخاتمة */
+const cta=document.createElement('button');cta.type='button';cta.className='finale-cta';cta.textContent='✨ المفاجأة الأخيرة ✨';
+const last=find('سؤال العمر');(last?last.parentElement:document.body).after(cta);
+const F=$('finale'),cv=F.querySelector('canvas'),x=cv.getContext('2d');let raf,timers=[],P=[],W,H;
+function sample(draw){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';draw(g);
+ const d=g.getImageData(0,0,W,H).data,pts=[];for(let j=0;j<H;j+=4)for(let i=0;i<W;i+=4)if(d[(j*W+i)*4+3]>128)pts.push([i,j]);return pts.sort(()=>Math.random()-.5)}
+function aim(pts,col){P.forEach((p,i)=>{const t=pts[i%pts.length];p.tx=t[0]+Math.random()*2;p.ty=t[1]+Math.random()*2;p.c=col[i%col.length]})}
+const text=(t,f=.3)=>()=>sample(g=>{g.direction='rtl';let z=Math.min(W*f,170);g.font=`700 ${z}px 'Aref Ruqaa',serif`;const m=g.measureText(t).width;if(m>W*.88)g.font=`700 ${z*W*.88/m}px 'Aref Ruqaa',serif`;g.fillText(t,W/2,H*.4)});
+const word=text('تقاوي');
+const heart=()=>sample(g=>{const k=Math.min(W,H)/40;g.beginPath();for(let a=0;a<6.29;a+=.02){const px=16*Math.sin(a)**3,py=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));g.lineTo(W/2+px*k,H*.4+py*k)}g.fill()});
+const draw=fn=>()=>sample(g=>{const k=Math.min(W,H*.7)/120;g.translate(W/2,H*.4);g.scale(k,k);g.strokeStyle='#fff';g.lineCap='round';g.lineJoin='round';fn(g)});
+const path=(g,d)=>g.fill(new Path2D(d));
+const cat=draw(g=>{path(g,'M-32 0 L-34 -40 L-12 -24 Q0 -28 12 -24 L34 -40 L32 0 Q30 30 0 30 Q-30 30 -32 0Z');g.globalCompositeOperation='destination-out';for(const i of[-13,13]){g.beginPath();g.arc(i,-4,5,0,7);g.fill()}path(g,'M-5 8 h10 l-5 6Z')});
+const tooth=draw(g=>path(g,'M-34 -22 C-36 -46 -12 -42 0 -34 C12 -42 36 -46 34 -22 C34 -2 26 2 23 24 C21 40 12 42 10 24 C8 8 -8 8 -10 24 C-12 42 -21 40 -23 24 C-26 2 -34 -2 -34 -22Z'));
+const ring=draw(g=>{g.lineWidth=8;g.beginPath();g.arc(0,12,28,0,7);g.stroke();path(g,'M-15 -28 L-7 -40 L7 -40 L15 -28 L0 -12Z')});
+const cake=draw(g=>{g.fillRect(-36,2,72,30);g.fillRect(-24,-18,48,17);for(const i of[-13,0,13]){g.fillRect(i-2,-32,4,12);g.beginPath();g.arc(i,-38,4,0,7);g.fill()}});
+const gold=['#fff3cf','#f5c976','#ffd9e6'],pink=['#ff6b98','#e45d92','#ffb3c8'];
+const shows={
+ last:{steps:[[word,gold],[heart,pink],[word,gold]],msg:'من بين كل نجوم السما، اخترتج إنتِ.<br>كل عيد وإنتِ عيدي، وكل سنة وإنتِ وياي 🤍'},
+ love:{btn:'🌟 گلبي يريد يگلج شي',after:'ذكرياتنا',steps:[[text('أحبّج',.36),pink],[heart,pink],[text('هواية',.34),gold]],msg:'مو مرة ولا مرتين..<br>أحبّج بكل صورة من صورنا، وبكل صورة بعدنا ما أخذناها'},
+ cat:{btn:'🐱 مفاجأة البزونة',after:'قصائد كتبتها',steps:[[cat,['#f0b46a','#ffd9a0','#fff3cf']],[text('بزونتي',.32),gold],[heart,pink]],msg:'تزعلين، تتدللين، تخرمشين..<br>وتبقين أحلى بزونة بالدنيا 🐱'},
+ doc:{btn:'🦷 مفاجأة الدكتورة',after:'وسام',steps:[[tooth,['#ffffff','#d6ecff','#bfe0ff']],[text('دكتورتي',.3),gold],[heart,pink]],msg:'يوم تلبسين صدرية التخرج<br>أريد أكون أول واحد يصفگلج'},
+ born:{btn:'🎂 مفاجأة عيدج',after:'ميلادُ',steps:[[cake,['#ffb3c8','#f5c976','#fff3cf']],[text('٢١ / ١١',.24),gold],[heart,pink]],msg:'اليوم اللي إجيتي بيه للدنيا<br>هو أحلى يوم صار إلي، حتى قبل ما أعرفج'},
+ ring:{btn:'💍 مفاجأة المستقبل',after:'سؤال العمر',steps:[[ring,gold],[text('وياج',.36),pink],[text('للأبد',.34),gold]],msg:'ما أوعدج بدنيا بلا تعب..<br>بس أوعدج ما تتعبين بيها وحدج'}};
+function frame(){x.clearRect(0,0,W,H);const t=performance.now()/400;P.forEach((p,i)=>{p.x+=(p.tx-p.x)*p.s;p.y+=(p.ty-p.y)*p.s;x.fillStyle=p.c;x.globalAlpha=.65+.35*Math.sin(t+i);x.fillRect(p.x,p.y,2.6,2.6)});x.globalAlpha=1;raf=requestAnimationFrame(frame)}
+function open(S){F.classList.add('on');$('fmsg').innerHTML=S.msg;W=cv.width=innerWidth;H=cv.height=innerHeight;const a=S.steps[0][0]();
+ P=Array.from({length:Math.min(2600,a.length)},()=>({x:Math.random()*W,y:Math.random()*H,s:still?1:.02+Math.random()*.04}));
+ aim(a,S.steps[0][1]);frame();
+ const go=i=>aim(S.steps[i][0](),S.steps[i][1]);
+ timers=[setTimeout(()=>go(1),4000),setTimeout(()=>$('fmsg').classList.add('on'),5200),setTimeout(()=>go(2),9000)]}
+function close(){F.classList.remove('on');$('fmsg').classList.remove('on');cancelAnimationFrame(raf);timers.forEach(clearTimeout)}
+const start=S=>document.fonts.ready.then(()=>open(S));cta.onclick=()=>start(shows.last);
+Object.values(shows).forEach(S=>{if(!S.btn)return;const h=find(S.after);if(!h)return;const b=document.createElement('button');b.type='button';b.className='finale-cta mini';b.textContent=S.btn;b.onclick=()=>start(S);(h.closest('.alb,.pm')||h.parentElement).after(b)});$('fclose').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('zoom').classList.remove('on');$('menu').classList.remove('on')}});
+})();
+</script>
+<style>
+.tw{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
+.fly{animation:fly 7s ease-in-out infinite}@keyframes fly{0%,100%{transform:translate(0,0);opacity:.2}33%{transform:translate(24px,-30px);opacity:1}66%{transform:translate(-20px,-14px);opacity:.6}}
+</style>
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg';let seed=21;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const el=(parent,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);parent.appendChild(e);return e};
+const svg=document.getElementById('masterTreeSvg'),crown=document.getElementById('crownPlus'),lights=document.getElementById('lightsPlus');
+const defs=el(svg,'defs',{});
+[['puffA','#ffc4dc','#c2457f'],['puffB','#f2a6ff','#6d3b9e'],['puffC','#ffdbe9','#e2649a']].forEach(([id,a,b])=>{const g=el(defs,'radialGradient',{id});el(g,'stop',{offset:'0%','stop-color':a,'stop-opacity':.9});el(g,'stop',{offset:'60%','stop-color':b,'stop-opacity':.55});el(g,'stop',{offset:'100%','stop-color':b,'stop-opacity':0})});
+const fl=el(defs,'g',{id:'bloom'});for(let i=0;i<5;i++)el(fl,'ellipse',{cx:0,cy:-6,rx:4.2,ry:6,transform:`rotate(${i*72})`});el(fl,'circle',{r:2.4,fill:'#ffd36b'});
+/* تاج علوي مدور */
+[[600,150,115],[505,200,110],[695,200,110],[600,245,135],[420,275,100],[780,275,100],[320,340,80],[880,340,80],[510,315,110],[690,315,110]].forEach(([cx,cy,r],i)=>{
+ el(crown,'circle',{cx,cy,r,fill:`url(#puff${'ABC'[i%3]})`});
+ for(let k=0;k<Math.round(r/3.2);k++){const a=R()*6.283,d=Math.sqrt(R())*r*.85;el(crown,'use',{href:'#bloom',fill:['#ffd6e7','#ff9fc4','#fff0f6','#e9b5ff'][k%4],opacity:.6+R()*.4,transform:`translate(${cx+Math.cos(a)*d} ${cy+Math.sin(a)*d}) scale(${.55+R()*.8}) rotate(${R()*72})`})}});
+/* سلاسل ضوئية */
+[[505,185,600,235,695,180],[395,285,600,385,805,280],[285,385,450,470,590,425],[610,425,760,470,920,380]].forEach(([x1,y1,cx,cy,x2,y2])=>{
+ el(lights,'path',{d:`M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`,fill:'none',stroke:'#f5c976','stroke-width':1.2,opacity:.55});
+ for(let i=0;i<=14;i++){const t=i/14,u=1-t,x=u*u*x1+2*u*t*cx+t*t*x2,y=u*u*y1+2*u*t*cy+t*t*y2+4,c=['#ffe59a','#ff8fb6','#9fe3ff','#fff'][i%4];
+  el(lights,'circle',{cx:x,cy:y,r:9,fill:c,opacity:.16});el(lights,'circle',{cx:x,cy:y,r:3.4,fill:c,class:'tw',style:`animation-delay:${-R()*2.4}s`})}});
+/* تكبير الشجرة على الموبايل */
+const tall=el(svg,'g',{}),first=crown,last=document.getElementById('wishesLayer');
+svg.insertBefore(tall,first);let n=first;while(n){const nx=n.nextSibling;tall.appendChild(n);if(n===last)break;n=nx}
+const size=()=>tall.setAttribute('transform',innerWidth<680?'translate(0 660) scale(1 1.38) translate(0 -660)':'');size();addEventListener('resize',size);
+/* يراعات */
+for(let i=0;i<26;i++)el(lights,'circle',{cx:240+R()*720,cy:220+R()*460,r:1.6+R()*1.8,fill:'#fff3a8',class:'fly',style:`animation-delay:${-R()*7}s;animation-duration:${5+R()*5}s`});
+})();
+</script>
 </body>
 </html>
